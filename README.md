@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/github/1496551824.svg)](https://doi.org/10.5281/zenodo.25202485)
+
 # SEAPODYM-THAL — model configuration and simulation output of the global thaliacean model (BioEcoOcean D3.3)
 
 This archive contains the gelatinous zooplankton biomass database used to calibrate the model (`database/`),

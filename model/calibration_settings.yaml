@@ -1,0 +1,57 @@
+# Calibration settings of SEAPODYM-THAL in D3.3 (run t3b_cafe_effT, 2026-12-08).
+# Values taken from the project's experiment plan and calibration code (Mercator Ocean International);
+# they document how parameters.csv was obtained.
+
+run_id: t3b_cafe_effT
+seapopym_commit: f970c7e          # SeapoPym, https://github.com/SeapoPym/seapopym
+blueprint: blueprint/seapodym_thal.yaml
+
+model:
+  functional_groups: 2            # 0 = epipelagic resident, 1 = migrant (day: upper mesopelagic, night: epipelagic)
+  time_step: 4h                   # 6 steps per day, explicit Euler
+  forcing_interpolation: linear
+
+forcings:
+  type: daily climatology, repeated each year (one 365-day year)
+  temperature: mean temperature of the epipelagic and upper mesopelagic layers (SEAPODYM vertical layers)
+  npp: Silsbe et al. (2016) CAFE, satellite climatology (mg C m-2 d-1, converted to g C m-2 s-1)
+  spatial_resolution: 1 degree cells, restricted to the domain common to all NPP products
+  spinup_years: 3                 # parameter sets leaving > 1 % of the initial state after spin-up are rejected
+
+observations:
+  variable: thaliacean carbon biomass (salps, doliolids, pyrosomes), g C m-2, integrated per net tow
+  database: gelatinous zooplankton biomass database of A. Laforge (Mercator Ocean International), constant
+    carbon-per-individual estimate, column mgC_m2_mean_constant_carbon of database/l1_per_tow_4groups_carbon_m2.csv
+    (the calibration used the preliminary version of 2026-11-19 of this estimate; see README)
+  selection: tows covering >= 50 % of the epipelagic layer; resident group alone or resident + migrant depending
+    on the sampled depth range
+  aggregation: monthly climatology on a 5 degree grid, cells with >= 2 tows, no added zeros
+  n_obs: 1763
+  n_cells: 508
+
+cost_function:
+  metric: NRMSE of log10(1 + B / B0)
+  B0: 1st percentile of the positive observations
+  comparison: simulated monthly climatology of the last (fourth) year vs observed monthly climatology
+
+optimiser:
+  method: CMA-ES (SeapoPym CMAESOptimizer)
+  population_size: 7              # 4 + floor(3 ln n_free), n_free = 3; rounded up to 8 (even) by CMAESOptimizer
+  max_generations: 300
+  patience: 50                    # generations without improvement before stopping
+  rejected_sets: lambda_max * dt > 0.5 (Euler step too long for mortality); spin-up memory > 1 %
+
+free_parameters:                  # searched within these bounds
+  log10_efficiency_g0: [-6.0, -0.602]   # log10(0.25)
+  log10_efficiency_g1: [-6.0, -0.602]
+  gamma_e: [0.0, 0.5]
+
+fixed_parameters:
+  lambda_0: 0.0692199             # 1/day
+  gamma_lambda: 0.134             # 1/degC
+  tau_r_0: 0
+  gamma_tau_r: 0
+  t_ref: 0                        # degC
+
+validation:
+  cross_validation: 4 ocean sectors, each left out in turn (out-of-sample scores reported in D3.3)

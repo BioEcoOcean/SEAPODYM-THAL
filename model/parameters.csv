@@ -1,0 +1,11 @@
+parameter,blueprint_name,group,value,units,status,source
+E_0 (resident group),efficiency,0 (resident),2.159746654797e-04,dimensionless,calibrated,CMA-ES calibration (run t3b_cafe_effT)
+E_0 (migrant group),efficiency,1 (migrant),3.758225939236e-04,dimensionless,calibrated,CMA-ES calibration (run t3b_cafe_effT)
+gamma_E,gamma_e,both,0.3018039464950561,1/degC,calibrated,CMA-ES calibration (run t3b_cafe_effT)
+lambda_0,lambda_0,both,0.0692199,1/day,fixed,"ln(100) / (86 - 19.47) d (Lopez-Urrutia et al. 2003; Deibel and Lowen 2012; Pakhomov and Hunt 2017)"
+gamma_lambda,gamma_lambda,both,0.134,1/degC,fixed,"Lopez-Urrutia et al. 2003; Deibel and Lowen 2012"
+tau_r_0,tau_r_0,both,0,day,fixed,recruitment within the first day (two daily cohorts)
+gamma_tau_r,gamma_tau_r,both,0,1/degC,fixed,no effect since tau_r_0 = 0
+t_ref,t_ref,both,0,degC,fixed,SEAPODYM-LMTL
+day_layer,day_layer,0 / 1,0 / 1,layer index,fixed,"resident group in the epipelagic layer (0) by day, migrant group in the upper mesopelagic layer (1) by day"
+night_layer,night_layer,0 / 1,0 / 0,layer index,fixed,both groups in the epipelagic layer at night

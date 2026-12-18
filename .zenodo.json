@@ -1,10 +1,10 @@
 {
-    "title": "SEAPODYM-THAL — model configuration of the global thaliacean model",
+    "title": "SEAPODYM-THAL — model configuration and simulation output of the global thaliacean model",
     "upload_type": "software",
-    "description": "This archive contains the gelatinous zooplankton biomass database used to calibrate the model (database/) and the configuration of SEAPODYM-THAL (model/), the gelatinous zooplankton (thaliacean) model presented in Section 4.2 and Annex B of BioEcoOcean Deliverable D3.3, Zooplankton EOV modelling. The model runs in SeapoPym, the JAX implementation of SEAPODYM-LMTL (https://github.com/SeapoPym/seapopym), which is archived separately. SEAPODYM-THAL is the SEAPODYM-LMTL zooplankton model (Lehodey et al., 2010, 2015, 2026) with two functional groups (an epipelagic resident group and a migrant group) and one change: the transfer efficiency from net primary production to the age-0 cohort increases exponentially with temperature, production[age 0] = E · exp(γE · (Tn − Tn_ref)) · NPP, where Tn is the Gillooly-normalised temperature seen by each group, as for mortality (Annex B of D3.3).",
+    "description": "This archive contains the gelatinous zooplankton biomass database used to calibrate the model (database/), the configuration of SEAPODYM-THAL (model/), the gelatinous zooplankton (thaliacean) model presented in Section 4.2 and Annex B of BioEcoOcean Deliverable D3.3, Zooplankton EOV modelling, and its simulation output (simulations/: global monthly climatology of thaliacean carbon biomass at 1°). The model runs in SeapoPym, the JAX implementation of SEAPODYM-LMTL (https://github.com/SeapoPym/seapopym), which is archived separately. SEAPODYM-THAL is the SEAPODYM-LMTL zooplankton model (Lehodey et al., 2010, 2015, 2026) with two functional groups (an epipelagic resident group and a migrant group) and one change: the transfer efficiency from net primary production to the age-0 cohort increases exponentially with temperature, production[age 0] = E · exp(γE · (Tn − Tn_ref)) · NPP, where Tn is the Gillooly-normalised temperature seen by each group, as for mortality (Annex B of D3.3). Licences: model/ under GPLv3 or later; simulations/ and database/ under CC BY 4.0.",
     "creators": [
         {
-            "name": "Antoine Laforge",
+            "name": "Laforge, Antoine",
             "orcid": "0000-0003-2748-6429",
             "affiliation": "Mercator Ocean International"
         },
@@ -14,27 +14,33 @@
             "affiliation": "Mercator Ocean International"
         },
         {
-            "name": "Jules Lehodey",
+            "name": "Lehodey, Jules",
             "orcid": "0009-0003-0095-9748",
             "affiliation": "Mercator Ocean International"
         },
         {
-            "name": "Patrick Lehodey",
+            "name": "Lehodey, Patrick",
             "orcid": "0000-0002-2753-4796",
             "affiliation": "Mercator Ocean International"
         }
     ],
-    "contributors": [
-
-    ],
-    "license": "GNU General Public License v3.0",
+    "contributors": [],
+    "license": "GPL-3.0-or-later",
     "keywords": [
-        "Zooplankton biomass and diversity",
+        "Zooplankton biomass and diversity"
     ],
     "related_identifiers": [
-        
+        {
+            "identifier": "10.5281/zenodo.25329198",
+            "relation": "isDocumentedBy",
+            "scheme": "doi",
+            "resource_type": "publication-report"
+        }
     ],
-    "references": [
-
+    "references": [],
+    "grants": [
+        {
+            "id": "10.13039/501100000780::101136748"
+        }
     ]
 }

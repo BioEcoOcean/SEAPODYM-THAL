@@ -4,15 +4,30 @@
     "description": "This archive contains the gelatinous zooplankton biomass database used to calibrate the model (database/) and the configuration of SEAPODYM-THAL (model/), the gelatinous zooplankton (thaliacean) model presented in Section 4.2 and Annex B of BioEcoOcean Deliverable D3.3, Zooplankton EOV modelling. The model runs in SeapoPym, the JAX implementation of SEAPODYM-LMTL (https://github.com/SeapoPym/seapopym), which is archived separately. SEAPODYM-THAL is the SEAPODYM-LMTL zooplankton model (Lehodey et al., 2010, 2015, 2026) with two functional groups (an epipelagic resident group and a migrant group) and one change: the transfer efficiency from net primary production to the age-0 cohort increases exponentially with temperature, production[age 0] = E · exp(γE · (Tn − Tn_ref)) · NPP, where Tn is the Gillooly-normalised temperature seen by each group, as for mortality (Annex B of D3.3).",
     "creators": [
         {
+            "name": "Antoine Laforge",
+            "orcid": "0000-0003-2748-6429",
+            "affiliation": "Mercator Ocean International"
+        },
+        {
             "name": "Albernhe, Sarah",
             "orcid": "0009-0005-7361-8375",
-            "affiliation": "Mercator Ocean"
+            "affiliation": "Mercator Ocean International"
+        },
+        {
+            "name": "Jules Lehodey",
+            "orcid": "0009-0003-0095-9748",
+            "affiliation": "Mercator Ocean International"
+        },
+        {
+            "name": "Patrick Lehodey",
+            "orcid": "0000-0002-2753-4796",
+            "affiliation": "Mercator Ocean International"
         }
     ],
     "contributors": [
 
     ],
-    "license": "MIT License",
+    "license": "GNU General Public License v3.0",
     "keywords": [
         "Zooplankton biomass and diversity",
     ],
